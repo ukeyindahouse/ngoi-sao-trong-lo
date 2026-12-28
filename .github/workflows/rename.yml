@@ -1,0 +1,16 @@
+name: rename
+on: push
+permissions:
+  contents: write
+jobs:
+  rename:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          mv sach-tranh-ngoi-sao-trong-lo.html index.html
+          git add -A
+          git commit -m "Cập nhật sách tranh 35 trang"
+          git push
